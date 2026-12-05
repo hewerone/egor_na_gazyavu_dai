@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a12">
+  <meta name="description" content="Нажми генерацию и получи свой музыкальный момент.">
+  <title>GEN — Music Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="GEN — главная"><span class="brand-mark">G</span><span>GEN<span class="brand-muted">.MUSIC</span></span></a>
+      <div class="status"><span class="status-dot"></span> SYSTEM ONLINE</div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow"><span class="eyebrow-line"></span> YOUR PERSONAL MUSIC DROP <span class="eyebrow-line"></span></div>
+      <h1>Поймай свой<br><span>музыкальный момент.</span></h1>
+      <p class="subtitle">Один клик — и музыка уже здесь.</p>
+
+      <div class="generator">
+        <div class="orb-wrap" aria-hidden="true">
+          <div class="orb"><div class="orb-core"></div><span class="orb-spark spark-a"></span><span class="orb-spark spark-b"></span></div>
+        </div>
+        <button id="generateBtn" class="generate-btn" type="button">
+          <span class="btn-icon">✦</span><span id="buttonLabel">ГЕНЕРАЦИЯ</span><span class="btn-arrow">↗</span>
+        </button>
+        <p class="hint" id="hint">Нажми, чтобы открыть музыкальный сюрприз</p>
+
+        <div id="loading" class="loading hidden" aria-live="polite">
+          <div class="loading-copy"><span id="loadingText">Подключаем музыкальную волну</span><span id="loadingPercent">0%</span></div>
+          <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+          <div class="loading-caption"><span class="pulse-dot"></span> GENERATING YOUR SOUND</div>
+        </div>
+      </div>
+
+      <section id="result" class="result hidden" aria-label="Результат генерации">
+        <div class="result-heading"><span class="result-check">✓</span><span>ТВОЙ ТРЕК ГОТОВ</span><span class="result-equalizer"><i></i><i></i><i></i><i></i></span></div>
+        <div class="track-card">
+          <div class="cover"><div class="cover-glow"></div><span class="cover-symbol">K.</span><span class="cover-caption">MUSIC DROP / 001</span></div>
+          <div class="track-info">
+            <div class="track-kicker">СЕЙЧАС ЗВУЧИТ</div>
+            <h2>Kempel</h2>
+            <p>Пока ты спишь</p>
+            <div class="audio-controls">
+              <button id="playBtn" class="play-btn" type="button" aria-label="Воспроизвести"><span id="playIcon">▶</span></button>
+              <div class="timeline">
+                <input id="seek" type="range" min="0" max="100" value="0" aria-label="Позиция воспроизведения">
+                <div class="time-row"><span id="currentTime">0:00</span><span id="duration">0:00</span></div>
+              </div>
+              <button id="repeatBtn" class="repeat-btn active" type="button" aria-label="Повтор включён" title="Повтор включён">↻<span class="repeat-dot"></span></button>
+            </div>
+            <div class="repeat-label" id="repeatLabel">ПОВТОР ВКЛЮЧЁН</div>
+          </div>
+        </div>
+        <button id="againBtn" class="again-btn" type="button">↻ <span>Сгенерировать ещё раз</span></button>
+      </section>
+    </section>
+
+    <footer><span>GEN.MUSIC</span><span>MADE FOR THE MOMENT <b>✦</b></span></footer>
+  </main>
+  <audio id="audio" preload="metadata" src="assets/kempel-poka-ty-spish.mp3"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
